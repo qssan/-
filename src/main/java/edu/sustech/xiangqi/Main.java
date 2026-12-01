@@ -1,49 +1,37 @@
 package edu.sustech.xiangqi;
 
-import edu.sustech.xiangqi.model.PlayerSession;
-import edu.sustech.xiangqi.view.ChessFrame;
-import edu.sustech.xiangqi.view.LoginDialog;
-
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
  * 程序入口。
- * <p>启动时先弹出登录界面；登录成功后打开棋局窗口。退出登录后会回到登录界面，
- * 因此不需要重启程序即可切换账号。</p>
+ * 先弹登录窗口，登录成功以后打开棋盘窗口；退出登录会再回到登录窗口。
  */
-public final class Main {
-
-    private Main() {
-    }
+public class Main {
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            applyLookAndFeel();
-            showLogin();
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    // 让按钮、输入框长得像 Windows 系统自带的样式
+                    UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+                } catch (Exception e) {
+                    // 设置失败也没关系，用默认样式一样能玩
+                }
+                showLogin();
+            }
         });
     }
 
-    /** 显示登录界面，登录成功后打开棋盘窗口。 */
+    /** 显示登录窗口，登录成功后打开游戏窗口。 */
     public static void showLogin() {
-        PlayerSession session = LoginDialog.show(null);
-        if (session == null) {
-            System.exit(0);
+        String user = LoginDialog.show();
+        if (user == null) {
+            System.exit(0);   // 关掉登录窗口就退出程序
             return;
         }
-
-        ChessFrame frame = new ChessFrame(session);
+        GameFrame frame = new GameFrame(user);
         frame.setVisible(true);
-        SwingUtilities.invokeLater(frame::promptAutoSave);
-    }
-
-    private static void applyLookAndFeel() {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // 使用默认外观即可
-        }
-        UIManager.put("OptionPane.messageFont", new javax.swing.plaf.FontUIResource("Dialog", 0, 14));
-        UIManager.put("OptionPane.buttonFont", new javax.swing.plaf.FontUIResource("Dialog", 0, 13));
+        frame.askContinue();
     }
 }
