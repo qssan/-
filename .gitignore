@@ -1,8 +1,8 @@
-# Build output
-/build/
-/target/
-*.class
-
-# Local IDE settings
-/.idea/
+target/
+build/
+out/
+bin/
+.idea/
 *.iml
+*.class
+.DS_Store
