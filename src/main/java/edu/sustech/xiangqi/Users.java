@@ -9,27 +9,21 @@ import java.util.List;
 
 /**
  * 账号管理。
- *
- * <p>非常简单的做法：把「用户名|密码」一行一行存在 users.txt 里。</p>
- *
- * <p><b>注意：</b>密码是明文保存的，只适合自己练习，绝对不要用在真的网站上。
- * 这样写的好处是文件打开就能看懂，方便学习。</p>
  */
 public class Users {
 
     /** 游客的用户名。 */
     public static final String GUEST = "游客";
 
-    /** 账号文件：用户目录下的 .xiangqi-simple/users.txt */
+    /** 账号文件：用户目录下的 .xiangqi-s/users.txt */
     private static File accountFile() {
-        File dir = new File(System.getProperty("user.home"), ".xiangqi-simple");
+        File dir = new File(System.getProperty("user.home"), ".xiangqi-s");//拼出文件夹路径
         return new File(dir, "users.txt");
     }
 
     /**
      * 登录。用户名和密码都对了才算成功，否则抛出带中文说明的异常。
-     *
-     * @return 注册时写的用户名（大小写以注册时为准）
+     * return 用户名（大小写以注册时为准）
      */
     public static String login(String name, String password) throws Exception {
         if (name.isEmpty() || password.isEmpty()) {
@@ -111,6 +105,6 @@ public class Users {
         if (dir != null) {
             dir.mkdirs();
         }
-        Files.write(file.toPath(), lines, StandardCharsets.UTF_8);
+        Files.write(file.toPath(), lines, StandardCharsets.UTF_8);//不存在就创建，如果存在就覆盖写入，第一次使用时在此创建user.txt
     }
 }

@@ -27,6 +27,7 @@ import java.awt.event.ActionListener;
  */
 public class GameFrame extends JFrame {
 
+    private static final int slotnum=4;
     private Board board = new Board();
     private BoardPanel boardPanel;
 
@@ -38,8 +39,8 @@ public class GameFrame extends JFrame {
     private JLabel lastLabel = new JLabel();
     private JLabel hintLabel = new JLabel();
     private JLabel autoSaveLabel = new JLabel();
-    private JTextArea moveArea = new JTextArea();
-    private JButton undoButton = new JButton("悔棋");
+    private JTextArea moveArea = new JTextArea();//棋谱区
+    private JButton undoButton = new JButton("悔棋");//有历史记录时才可悔棋，故要设置成字段
 
     /** 结束提示只弹一次，用这个标记防止重复弹窗。 */
     private boolean resultShown = false;
@@ -48,13 +49,13 @@ public class GameFrame extends JFrame {
         super("中国象棋 - " + user);
         this.user = user;
         this.guest = user.equals(Users.GUEST);
-        this.boardPanel = new BoardPanel(board, this);
+        this.boardPanel = new BoardPanel(board, this);//生成棋盘及下棋规则
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
-        add(boardPanel, BorderLayout.CENTER);
-        add(buildSidePanel(), BorderLayout.EAST);
-        setJMenuBar(buildMenuBar());
+        add(boardPanel, BorderLayout.CENTER);//棋盘
+        add(buildSidePanel(), BorderLayout.EAST);//右侧框
+        setJMenuBar(buildMenuBar());//页顶菜单
 
         pack();
         setResizable(false);
@@ -70,7 +71,7 @@ public class GameFrame extends JFrame {
     // ------------------------------------------------------------------
 
     private JPanel buildSidePanel() {
-        JPanel side = new JPanel();
+        JPanel side = new JPanel();//右侧的面板
         side.setLayout(new BoxLayout(side, BoxLayout.Y_AXIS));
         side.setBackground(new Color(0x241C16));
         side.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
@@ -85,23 +86,23 @@ public class GameFrame extends JFrame {
         playerLabel.setForeground(new Color(0xAF9C85));
         playerLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        turnLabel.setFont(new Font("Dialog", Font.BOLD, 18));
+        turnLabel.setFont(new Font("Dialog", Font.BOLD, 18));//当前这步信息
         turnLabel.setForeground(new Color(0xD9AE64));
         turnLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        lastLabel.setFont(new Font("Dialog", Font.PLAIN, 12));
+        lastLabel.setFont(new Font("Dialog", Font.PLAIN, 12));//上一步信息
         lastLabel.setForeground(new Color(0xAF9C85));
         lastLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        hintLabel.setFont(new Font("Dialog", Font.PLAIN, 12));
+        hintLabel.setFont(new Font("Dialog", Font.PLAIN, 12));//提示
         hintLabel.setForeground(new Color(0xC9B79C));
         hintLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         hintLabel.setPreferredSize(new Dimension(250, 42));
         hintLabel.setMinimumSize(new Dimension(250, 42));
         hintLabel.setMaximumSize(new Dimension(250, 42));
 
-        JPanel buttons = new JPanel(new GridLayout(3, 2, 8, 8));
-        buttons.setOpaque(false);
+        JPanel buttons = new JPanel(new GridLayout(3, 2, 8, 8));//按钮区
+        buttons.setOpaque(false);//按钮区域透明，露出父面板
         buttons.setAlignmentX(Component.LEFT_ALIGNMENT);
         buttons.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
         buttons.add(makeButton("新游戏", e -> newGame()));
@@ -112,14 +113,14 @@ public class GameFrame extends JFrame {
         buttons.add(makeButton("读取", e -> loadGame()));
         undoButton.addActionListener(e -> undo());
 
-        moveArea.setEditable(false);
+        moveArea.setEditable(false);//棋谱只读，不可编辑
         moveArea.setBackground(new Color(0x2A1F17));
         moveArea.setForeground(new Color(0xF3E8D6));
         moveArea.setFont(new Font("Dialog", Font.PLAIN, 12));
         moveArea.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
-        moveArea.setLineWrap(true);
+        moveArea.setLineWrap(true);//自动换行
 
-        JScrollPane scroll = new JScrollPane(moveArea);
+        JScrollPane scroll = new JScrollPane(moveArea);//滚动面板
         scroll.setBorder(BorderFactory.createLineBorder(new Color(0x4A3829)));
         scroll.setAlignmentX(Component.LEFT_ALIGNMENT);
         scroll.setPreferredSize(new Dimension(250, 168));
@@ -135,26 +136,26 @@ public class GameFrame extends JFrame {
         autoSaveLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         side.add(title);
-        side.add(Box.createVerticalStrut(6));
+        side.add(Box.createVerticalStrut(6));//留空
         side.add(playerLabel);
         side.add(Box.createVerticalStrut(12));
-        side.add(turnLabel);
+        side.add(turnLabel);//当前行棋
         side.add(Box.createVerticalStrut(6));
-        side.add(lastLabel);
+        side.add(lastLabel);//上一步
         side.add(Box.createVerticalStrut(6));
-        side.add(hintLabel);
+        side.add(hintLabel);//提示
         side.add(Box.createVerticalStrut(12));
-        side.add(buttons);
+        side.add(buttons);//按钮
         side.add(Box.createVerticalStrut(14));
-        side.add(moveTitle);
+        side.add(moveTitle);//棋谱标题
         side.add(Box.createVerticalStrut(4));
-        side.add(scroll);
+        side.add(scroll);//棋谱
         side.add(Box.createVerticalGlue());
-        side.add(autoSaveLabel);
+        side.add(autoSaveLabel);//自动保存说明
         side.add(Box.createVerticalStrut(8));
         side.add(makeButton("退出登录", e -> signOut()));
 
-        return side;
+        return side;//返回右边篮筐
     }
 
     private JButton makeButton(String text, ActionListener action) {
@@ -228,7 +229,7 @@ public class GameFrame extends JFrame {
             lastLabel.setText("上一步：" + last.text);
         }
 
-        StringBuilder sb = new StringBuilder();
+        StringBuilder sb = new StringBuilder();//棋谱
         for (int i = 0; i < board.history.size(); i++) {
             Move m = board.history.get(i);
             sb.append(i + 1).append(". ").append(m.text);
@@ -308,7 +309,7 @@ public class GameFrame extends JFrame {
         setHint("已经悔棋一步。");
     }
 
-    private void resign() {
+    private void resign() {//认输
         if (board.gameOver) {
             return;
         }
@@ -322,7 +323,7 @@ public class GameFrame extends JFrame {
         afterMove();
     }
 
-    private void offerDraw() {
+    private void offerDraw() {//和棋
         if (board.gameOver) {
             return;
         }
@@ -342,7 +343,7 @@ public class GameFrame extends JFrame {
             JOptionPane.showMessageDialog(this, "游客不能存档，先注册一个账号吧。");
             return;
         }
-        Integer slot = chooseSlot(true);
+        Integer slot = chooseSlot(true);//选择存档
         if (slot == null) {
             return;
         }
@@ -363,7 +364,7 @@ public class GameFrame extends JFrame {
         }
     }
 
-    private void loadGame() {
+    private void loadGame() {//读取
         if (guest) {
             JOptionPane.showMessageDialog(this, "游客不能读档，先注册一个账号吧。");
             return;
@@ -386,10 +387,10 @@ public class GameFrame extends JFrame {
         }
     }
 
-    /** 弹出一个小框让玩家选存档位置，返回 0-3，取消返回 null。 */
-    private Integer chooseSlot(boolean saving) {
-        String[] options = new String[4];
-        for (int i = 0; i < 4; i++) {
+    /** 弹出一个小框让玩家选存档位置，取消返回 null。 */
+    private Integer chooseSlot(boolean saving) {//选择存档，（保存或读取）
+        String[] options = new String[slotnum];
+        for (int i = 0; i < slotnum; i++) {
             options[i] = slotName(i) + "：" + describeSlot(i);
         }
         Object choice = JOptionPane.showInputDialog(this, "请选择存档位置：",
@@ -464,7 +465,7 @@ public class GameFrame extends JFrame {
         if (choice != JOptionPane.YES_OPTION) {
             return;
         }
-        dispose();
+        dispose();//关闭
         Main.showLogin();   // 回到登录窗口
     }
 

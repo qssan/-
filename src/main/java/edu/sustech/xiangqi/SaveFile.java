@@ -8,27 +8,11 @@ import java.util.List;
 
 /**
  * 存档。
- *
- * <p>没有加密，也没有校验和，就是一个能看懂的文本文件。文件长这样：</p>
- * <pre>
- * turn=red
- * over=false
- * result=
- * message=
- * b=rnbakabnr
- * b=9
- * ...
- * moves=2
- * m=7,7,7,4,C,-,红 炮二平五
- * </pre>
- *
- * <p>存档放在：用户目录/.xiangqi-simple/用户名/save0.txt ~ save3.txt，
- * 其中 save0.txt 是自动存档。</p>
  */
 public class SaveFile {
 
-    public static File file(String user, int slot) {
-        File dir = new File(System.getProperty("user.home"), ".xiangqi-simple");
+    public static File file(String user, int slot) {//用户名，第几个存档，返回编码的路径
+        File dir = new File(System.getProperty("user.home"), ".xiangqi-s");
         dir = new File(dir, user);
         return new File(dir, "save" + slot + ".txt");
     }

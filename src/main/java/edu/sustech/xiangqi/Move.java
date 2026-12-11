@@ -14,8 +14,7 @@ public class Move {
     public char captured;    // 吃掉了什么棋子，没吃子就是 0
     public String text;      // 中文记谱，比如 "红 炮二平五"
 
-    public Move(int fromRow, int fromCol, int toRow, int toCol,
-                char piece, char captured, String text) {
+    public Move(int fromRow, int fromCol, int toRow, int toCol, char piece, char captured, String text) {
         this.fromRow = fromRow;
         this.fromCol = fromCol;
         this.toRow = toRow;

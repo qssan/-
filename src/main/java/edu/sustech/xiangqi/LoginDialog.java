@@ -10,17 +10,17 @@ import java.awt.GridLayout;
 /**
  * 登录窗口。
  *
- * <p>用最简单的方式做：弹一个带两个输入框的小对话框，
- * 下面三个按钮分别是「登录」「注册」「游客试玩」。</p>
+ * 弹一个带两个输入框的小对话框，
+ * 下面三个按钮分别是「登录」「注册」「游客试玩」
  */
 public class LoginDialog {
 
     /**
-     * 显示登录框。
-     *
-     * @return 登录成功的用户名；游客返回 {@link Users#GUEST}；关掉窗口返回 null
+     * 显示登录框
+     * return 登录成功的用户名；游客返回 GUEST；关掉窗口返回 null
      */
-    public static String show() {
+    public static String show()//返回用户名
+    {
         JTextField nameField = new JTextField(12);
         JPasswordField passwordField = new JPasswordField(12);
 
@@ -33,18 +33,21 @@ public class LoginDialog {
         String[] buttons = {"登录", "注册", "游客试玩"};
 
         while (true) {
-            int choice = JOptionPane.showOptionDialog(null, panel, "中国象棋 - 登录",
-                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                    null, buttons, buttons[0]);
-
+            int choice = JOptionPane.showOptionDialog(null, panel, "中国象棋 - 登录", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, buttons, buttons[0]);
+//看玩家选择了登录，注册，还是游客试玩
             if (choice == JOptionPane.CLOSED_OPTION) {
                 return null;   // 玩家关了窗口
             }
 
             String name = nameField.getText().trim();
-            String password = new String(passwordField.getPassword());
+            String password = null;
+            try {
+                password = new String(passwordField.getPassword());
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
 
-            if (choice == 2) {
+            if (choice == 2) {//游客
                 return Users.GUEST;
             }
 
