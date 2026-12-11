@@ -14,23 +14,21 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-/**
- * 棋盘面板：负责把棋盘画出来，也负责处理鼠标点击。
- *
- * <p>画的东西从上到下是：木板背景、横线竖线、九宫斜线、楚河汉界、
- * 上一步的标记、合法落点的绿点、棋子、选中的金圈、将军的红圈。</p>
- */
+
+// 棋盘面板：负责把棋盘画出来，也负责处理鼠标点击。
+// 画的东西从上到下是：木板背景、横线竖线、九宫斜线、楚河汉界、
+// 上一步的标记、合法落点的绿点、棋子、选中的金圈、将军的红圈。
 public class BoardPanel extends JPanel {
 
-    /** 相邻两条线的距离（像素）。 */
+    // 相邻两条线的像素距离
     static final int CELL = 54;
-    /** 第一条竖线、第一条横线的位置。 */
+    // 第一条竖线、第一条横线的位置
     static final int X0 = 58;
     static final int Y0 = 58;
-    /** 棋盘本身的宽和高。 */
+    // 棋盘本身的宽和高
     static final int BOARD_W = CELL * (Board.COLS - 1);
     static final int BOARD_H = CELL * (Board.ROWS - 1);
-    /** 整个面板的宽和高。 */
+    //整个面板的宽和高
     public static final int WIDTH = X0 * 2 + BOARD_W;
     public static final int HEIGHT = Y0 * 2 + BOARD_H;
 
@@ -43,10 +41,10 @@ public class BoardPanel extends JPanel {
     private final Board board;
     private final GameFrame frame;
 
-    /** 当前选中的格子，-1 表示没选中。 */
+    //当前选中的格子
     private int selectedRow = -1;
     private int selectedCol = -1;
-    /** 选中棋子的所有合法落点。 */
+    //选中棋子的所有合法落点
     private ArrayList<Point> targets = new ArrayList<Point>();
 
     public BoardPanel(Board board, GameFrame frame) {
@@ -60,17 +58,12 @@ public class BoardPanel extends JPanel {
             }
         });
     }
-
-    // ------------------------------------------------------------------
     // 鼠标
-    // ------------------------------------------------------------------
-
     private void handleClick(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON3) {
             clearSelection();   // 右键取消选中
             return;
         }
-
         // 把屏幕坐标换算成棋盘的行和列
         int col = (int) Math.round((e.getX() - X0) / (double) CELL);
         int row = (int) Math.round((e.getY() - Y0) / (double) CELL);
@@ -83,16 +76,13 @@ public class BoardPanel extends JPanel {
         if (dx * dx + dy * dy > 26 * 26) {
             return;
         }
-
         if (board.gameOver) {
             frame.setHint("这局已经结束了，点“新游戏”再来一局。");
             return;
         }
-
         char p = board.grid[row][col];
-
         if (selectedRow < 0) {
-            // 还没选中棋子，现在点的这个是不是自己能走的棋子？
+            // 还没选中棋子，判断现在点的这个是不是自己能走的棋子
             if (p == 0) {
                 return;
             }
@@ -138,11 +128,7 @@ public class BoardPanel extends JPanel {
         targets = new ArrayList<Point>();
         repaint();
     }
-
-    // ------------------------------------------------------------------
     // 画面
-    // ------------------------------------------------------------------
-
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -154,7 +140,7 @@ public class BoardPanel extends JPanel {
         g.setColor(new Color(0x241C16));
         g.fillRect(0, 0, getWidth(), getHeight());
 
-        // 木板
+        // 高级木制
         g.setColor(new Color(0x3A2A1E));
         g.fillRoundRect(X0 - 36, Y0 - 36, BOARD_W + 72, BOARD_H + 72, 18, 18);
         g.setColor(BOARD_COLOR);
@@ -208,11 +194,11 @@ public class BoardPanel extends JPanel {
         }
         Move last = board.history.get(board.history.size() - 1);
 
-        // 落点画一个淡黄色的光晕
+        // 落点画一个淡黄色的光晕高亮
         g.setColor(new Color(217, 174, 100, 80));
         g.fillOval(px(last.toCol) - 26, py(last.toRow) - 26, 52, 52);
 
-        // 起点画一个小方框
+        // 起点画个小方框
         g.setColor(GOLD);
         g.setStroke(new BasicStroke(1.6f));
         g.drawRect(px(last.fromCol) - 9, py(last.fromRow) - 9, 18, 18);
@@ -225,11 +211,11 @@ public class BoardPanel extends JPanel {
             int x = px(p.x);
             int y = py(p.y);
             if (board.grid[p.y][p.x] == 0) {
-                // 空位置：画一个小绿点
+                // 空位置：画个小绿点
                 g.setColor(GREEN);
                 g.fillOval(x - 7, y - 7, 14, 14);
             } else {
-                // 可以吃子：画一个绿圈
+                // 可以吃子：画个绿圈
                 g.setColor(GREEN);
                 g.setStroke(new BasicStroke(2.5f));
                 g.drawOval(x - 25, y - 25, 50, 50);
@@ -306,7 +292,7 @@ public class BoardPanel extends JPanel {
         g.setStroke(new BasicStroke(1f));
     }
 
-    /** 把文字画在 (x, y) 的正中间。 */
+    //把文字画在 (x, y) 的正中间
     private void drawCenterText(Graphics2D g, String text, int x, int y) {
         FontMetrics fm = g.getFontMetrics();
         int textX = x - fm.stringWidth(text) / 2;
@@ -314,12 +300,12 @@ public class BoardPanel extends JPanel {
         g.drawString(text, textX, textY);
     }
 
-    /** 第 col 条竖线的 x 坐标。 */
+    //第 col 条竖线的 x 坐标
     private int px(int col) {
         return X0 + col * CELL;
     }
 
-    /** 第 row 条横线的 y 坐标。 */
+    //第 row 条横线的 y 坐标
     private int py(int row) {
         return Y0 + row * CELL;
     }
